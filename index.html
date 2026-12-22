@@ -49,6 +49,8 @@ a{color:inherit}
 .perks .max{writing-mode:vertical-rl;font:700 .26em/1 "Noto Sans JP",sans-serif;letter-spacing:.06em}
 .perks .cpn{display:block;font-weight:700;font-size:clamp(24px,7.4cqw,50px);line-height:1.25;margin-top:.3em;color:var(--red);letter-spacing:.08em}
 .perks .plus{margin-top:18px;padding:13px 12px;background:var(--g-navy);color:#fff;font-weight:700;font-size:clamp(20px,5.6cqw,34px);line-height:1.4}
+sup{font:500 14px/1 "Noto Sans JP",sans-serif;letter-spacing:0;vertical-align:super;margin-left:2px}
+.cn{margin-top:14px;font-size:14px;line-height:1.6;color:#44537d}
 .note{font-size:14px;line-height:1.7;margin-top:12px;color:#44537d}
 
 .off{display:inline-flex;align-items:center;line-height:1;white-space:nowrap}
@@ -213,9 +215,9 @@ footer .law{font-size:14px}
     <div class="perks">
       <p class="cp">対象商品に使える</p>
       <p class="big"><span class="max">最大</span><span class="off"><b>42,017</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-      <span class="cpn">クーポン</span>
-      <p class="plus">さらに対象商品に特別セット</p>
-      <p class="note"><span class="nw">予告なくサービス内容を</span><span class="nw">変更させていただく場合がございます</span></p>
+      <span class="cpn">クーポン<sup>※1</sup></span>
+      <p class="plus">さらに対象商品に特別セット<sup>※2</sup></p>
+      <p class="note"><span class="nw">※1【公式】Brighte Store楽天市場店で使用可能</span><br><span class="nw">※2【公式】Brighte Store楽天市場店で</span><span class="nw">ご購入に限り、お一人様1セット限り</span><br><span class="nw">予告なくサービス内容を</span><span class="nw">変更させていただく場合がございます</span></p>
     </div>
   </section>
 
@@ -234,7 +236,7 @@ footer .law{font-size:14px}
   </main>
 
   <section class="caution"><h2>ご注意</h2>
-    <p>クーポンは獲得が必要です。条件は各クーポンページ・商品ページをご確認ください。</p>
+    <p>クーポンは【公式】Brighte Store楽天市場店で使用可能です。獲得が必要です。条件は各クーポンページ・商品ページをご確認ください。</p>
     <p><span class="nw">予告なくサービス内容を</span><span class="nw">変更させていただく場合がございます。</span></p>
   </section>
   <footer>
@@ -280,11 +282,12 @@ $("items").innerHTML = ITEMS.map((it, i) => `<article class="item" id="item${i}"
   <header><p class="cat">${it.cat}</p><h3 class="${it.long ? "long" : ""}">${it.name}</h3>${it.set ? `<p class="set">＋ ${it.set}</p>` : ""}</header>
   <a class="ph" href="${it.url}">${it.img.map(f => `<img class="${f === "lotion" ? "lo" : ""}" src="images/${f}.webp" alt="${f === "lotion" ? "化粧水" : it.name}" loading="lazy">`).join("")}</a>
   <div class="body">
-    <p class="was">${it.was ? `<b>${it.was}</b>円が ` : ""}クーポン利用で</p>
+    <p class="was">${it.was ? `<b>${it.was}</b>円が ` : ""}クーポン<sup>※</sup>利用で</p>
     <p class="price"><b>${it.price}</b><span>円相当</span></p>
-    ${it.off ? `<p class="cpon"><span class="off"><b>${it.off}</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="k">クーポン</span></p>` : ""}
+    ${it.off ? `<p class="cpon"><span class="off"><b>${it.off}</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span><span class="k">クーポン<sup>※</sup></span></p>` : ""}
     <div class="gift"><p>${it.set ? "さらに特典付き" : "特典付き"}</p><ul>${it.gift.map(g => `<li><div class="im${g.n > 1 ? " m3" : ""}${g.img === "scalp" ? " is-scalp" : ""}">${pics(g.img, g.n)}</div>${g.t}</li>`).join("")}</ul></div>
     <div class="btns"><a class="btn c" href="${it.coupon}"${wait(it.coupon)}>クーポンを獲得する</a><a class="btn p" href="${it.url}">商品ページを見る</a></div>
+    <p class="cn"><span class="nw">※クーポンは【公式】Brighte Store</span><span class="nw">楽天市場店で使用可能</span></p>
   </div></article>`).join("");
 $("setBox").innerHTML = SETS.map(s => `<div class="box"><h3>${s.h}</h3>${s.list.map(g => `<div class="gi"><div class="im${g.n ? " m3" : ""}">${pics(g.img, g.n)}</div><div><h4>${g.t}</h4><span class="q">${g.q}</span><p>${g.d}</p><p class="for">対象：${g.f}</p></div></div>`).join("")}</div>`).join("");
 $("tab").innerHTML = ITEMS.map((it, i) => `<a href="#item${i}" data-n="item${i}">${it.tab}</a>`).join("");
